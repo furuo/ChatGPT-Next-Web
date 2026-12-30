@@ -6,7 +6,8 @@ import {
 } from "../constant";
 import { getClientConfig } from "../config/client";
 import { createPersistStore } from "../utils/store";
-import ChatGptIcon from "../icons/chatgpt.png";
+import { clientUpdate } from "../utils";
+import NextChatIcon from "../icons/nextchat-bot.png";
 import Locale from "../locales";
 import { ClientApi } from "../client/api";
 
@@ -106,7 +107,7 @@ export const useUpdateStore = createPersistStore(
                         window.__TAURI__?.notification.sendNotification({
                           title: "NextChat",
                           body: `${Locale.Settings.Update.IsLatest}`,
-                          icon: `${ChatGptIcon.src}`,
+                          icon: `${NextChatIcon.src}`,
                           sound: "Default",
                         });
                       } else {
@@ -116,9 +117,10 @@ export const useUpdateStore = createPersistStore(
                         window.__TAURI__?.notification.sendNotification({
                           title: "NextChat",
                           body: updateMessage,
-                          icon: `${ChatGptIcon.src}`,
+                          icon: `${NextChatIcon.src}`,
                           sound: "Default",
                         });
+                        clientUpdate();
                       }
                     }
                   });

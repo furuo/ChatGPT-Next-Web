@@ -28,6 +28,8 @@ import {
 import Locale from "../locales";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import clsx from "clsx";
+import { fetchPluginSchema } from "../utils/plugin-schema";
 
 export function PluginPage() {
   const navigate = useNavigate();
@@ -86,16 +88,7 @@ export function PluginPage() {
 
   const [loadUrl, setLoadUrl] = useState<string>("");
   const loadFromUrl = (loadUrl: string) =>
-    fetch(loadUrl)
-      .catch((e) => {
-        const p = new URL(loadUrl);
-        return fetch(`/api/proxy/${p.pathname}?${p.search}`, {
-          headers: {
-            "X-Base-URL": p.origin,
-          },
-        });
-      })
-      .then((res) => res.text())
+    fetchPluginSchema(loadUrl)
       .then((content) => {
         try {
           return JSON.stringify(JSON.parse(content), null, "  ");
@@ -199,7 +192,7 @@ export function PluginPage() {
                     <div className={styles["mask-name"]}>
                       {m.title}@<small>{m.version}</small>
                     </div>
-                    <div className={styles["mask-info"] + " one-line"}>
+                    <div className={clsx(styles["mask-info"], "one-line")}>
                       {Locale.Plugin.Item.Info(
                         FunctionToolService.add(m).length,
                       )}
@@ -335,7 +328,10 @@ export function PluginPage() {
               <ListItem
                 subTitle={
                   <div
-                    className={`markdown-body ${pluginStyles["plugin-content"]}`}
+                    className={clsx(
+                      "markdown-body",
+                      pluginStyles["plugin-content"],
+                    )}
                     dir="auto"
                   >
                     <pre>
